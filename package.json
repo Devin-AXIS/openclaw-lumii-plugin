@@ -1,0 +1,62 @@
+{
+  "name": "@lumii/openclaw-lumii",
+  "version": "0.1.0",
+  "description": "OpenClaw Lumii channel plugin with QR binding and proactive delivery",
+  "license": "MIT",
+  "author": "Lumii Team",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/",
+    "openclaw.plugin.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "prepare": "npm run build",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.3.22"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.17",
+    "openclaw": "2026.4.1",
+    "typescript": "^5.9.3"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "channel": {
+      "id": "openclaw-lumii",
+      "label": "Lumii",
+      "selectionLabel": "Lumii (QR)",
+      "docsPath": "/channels/openclaw-lumii",
+      "docsLabel": "openclaw-lumii",
+      "blurb": "Lumii channel plugin with QR login, media sending, and proactive delivery.",
+      "order": 78,
+      "quickstartAllowFrom": true
+    },
+    "install": {
+      "npmSpec": "@lumii/openclaw-lumii",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.3.22"
+    }
+  }
+}

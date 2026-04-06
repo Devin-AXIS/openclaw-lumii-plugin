@@ -1,0 +1,22 @@
+{
+  "id": "openclaw-lumii",
+  "version": "0.1.0",
+  "channels": [
+    "openclaw-lumii"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "channelConfigs": {
+    "openclaw-lumii": {
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    }
+  }
+}
+
